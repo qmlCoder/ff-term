@@ -1,0 +1,39 @@
+[package]
+name = "ff-term"
+version = "0.1.6"
+edition = "2021"
+description = "FF Term — 一个用 GPUI Kit 写的简洁终端与 SSH 设备管理器"
+license = "Apache-2.0"
+
+[[bin]]
+name = "ff-term"
+path = "src/main.rs"
+
+[dependencies]
+gpui-kit = "0.12"
+portable-pty = "0.9"
+vt100 = "0.17"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+async-channel = "2"
+
+[target.'cfg(windows)'.dependencies]
+raw-window-handle = "0.6"
+
+[build-dependencies]
+winres = "0.1"
+
+[dev-dependencies]
+gpui-kit = { version = "0.12", features = ["test-support"] }
+
+# GPUI 及其依赖在 debug 下也做优化，否则界面会卡顿。
+[profile.dev]
+opt-level = 1
+
+[profile.dev.package."*"]
+opt-level = 2
+
+[profile.release]
+lto = "thin"
+opt-level = 3
+codegen-units = 4
